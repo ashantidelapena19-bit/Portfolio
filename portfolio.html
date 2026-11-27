@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Finals Portfolio Project</title>
+
+  <!-- Google Fonts: Calligraphy (Pinyon Script & Alex Brush) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Pinyon+Script&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="portfolio.css">
 </head>
 
@@ -16,46 +22,282 @@
 
     <ul class="navbar-links">
       <li><a href="#overview">OVERVIEW</a></li>
-      <li><a href="#relationships">RELATIONSHIPS</a></li>
-      <li><a href="#history">HISTORY</a></li>
+      <li><a href="#anime">ANIME</a></li>
+      <li><a href="#novels">NOVELS</a></li>
+      <li><a href="#playlist">PLAYLIST</a></li>
       <li><a href="#gallery">GALLERY</a></li>
     </ul>
+
+    <!-- Right slot: Music Toggle -->
+    <div class="navbar-music">
+      <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+
+      <!-- Spinning CD disc icon -->
+      <div class="cd-wrap" id="cdWrap" title="Now playing">
+        <img class="cd-disc" src="cd.png" alt="Now playing disc">
+        <div class="cd-hole"></div>
+      </div>
+
+      <!-- CSS equalizer bars (visible only when playing) -->
+      <div class="eq-bars" id="eqBars" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+
+      <!-- Toggle button -->
+      <button class="music-btn" id="musicBtn" title="Toggle background music" aria-label="Toggle background music" aria-pressed="false">
+        <svg class="music-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="note-on" d="M9 18V6l11-2v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="note-on" cx="6" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+          <circle class="note-on" cx="17" cy="16" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+          <line class="note-off" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="music-label">BGM</span>
+      </button>
+    </div>
   </nav>
 
   <main>
 
     <!-- OVERVIEW: F-shaped layout -->
     <section class="page" id="overview">
-      <div class="f-layout">
+      <div class="overview-container">
 
-        <!-- Top bar: headline -->
-        <h1 class="f-title">"If I should die, I'd want to die with poison."</h1>
+        <!-- Centralized Calligraphy Heading -->
+        <header class="overview-header">
+          <h1 class="calligraphy-title">La Maomao</h1>
+          <div class="calligraphy-subtitle">
+            <span class="ornament">✦</span>
+            <span class="subtitle-text">羅 猫猫 • THE APOTHECARY</span>
+            <span class="ornament">✦</span>
+          </div>
+        </header>
 
-        <!-- Stem: portrait down the left side -->
-        <figure class="f-stem">
-          <img src="maomao.port.png" alt="Maomao portrait">
-        </figure>
+        <div class="f-layout">
 
-        <!-- Middle bar: the gif -->
-        <figure class="f-bar">
-          <p>Maomao (猫猫マオマオ, Maomao?) is the protagonist of The Apothecary Diaries series. She is an illegitimate member of the La Clan raised in the Red Light District. She is a pragmatic individual who is well aware of her position in the world as someone with no status who can be considered expendable at a moment's notice if it means needing to indulge a noble. She often follows direct commands without outward protest and forces herself to not acknowledge (and even withhold) significant events she had witnessed in the Imperial Palace as a form of preservation to herself and others, such as the fact that Jinshi is not the Emperor's brother but his son by Ah-Duo. In part because of her own self-preserving attitude, she finds people who will help others to their own detriment painful to watch. </p>
-        </figure>
+          <!-- Stem: 3D flip card occupying top left -->
+          <div class="f-stem flip-card" tabindex="0" title="Click or hover to flip">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="maomao-front.jpg" alt="Maomao illustration front">
+                <span class="flip-badge">Maomao</span>
+              </div>
+              <div class="flip-card-back">
+                <img src="maomao.port.png" alt="Maomao portrait back">
+              </div>
+            </div>
+          </div>
 
-        <!-- Space under the middle bar for intro text -->
-        <div class="f-text">
-          <p>Intro text goes here.</p>
-        </div>
+          <!-- Headline positioned under the picture -->
+          <h2 class="f-title">"If death is inevitable, let it be from a lethal poison I have not yet cataloged."</h2>
+
+        <!-- Middle bar: Bleach-style Character Information Dossier -->
+        <article class="f-bar info-dossier card">
+          <div class="dossier-grid">
+
+            <!-- Column 1: Background Information -->
+            <div class="dossier-col">
+              <h3 class="dossier-heading">BACKGROUND INFORMATION</h3>
+              <div class="dossier-item">
+                <span class="d-label">Gender:</span> <span class="d-value">Female</span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Age:</span> <span class="d-value">17 years old (debut)</span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Hair Color:</span>
+                <span class="d-value block">
+                  Black (WN &amp; LN)<br>
+                  Dark green (Manga &amp; Anime)
+                </span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Eye Color:</span>
+                <span class="d-value block">
+                  Black (WN)<br>
+                  Purple (LN &amp; Manga)<br>
+                  Blue (Anime)
+                </span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Height:</span> <span class="d-value">5 ft 0.2 in (153 cm)</span>
+              </div>
+            </div>
+
+            <!-- Column 2: Personal Information -->
+            <div class="dossier-col">
+              <h3 class="dossier-heading">PERSONAL INFORMATION</h3>
+              <div class="dossier-item">
+                <span class="d-label">Birth Place:</span> <span class="d-value">Verdigris House</span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Affiliation:</span>
+                <span class="d-value block">
+                  Verdigris House<br>
+                  Imperial Palace of Li<br>
+                  Inner Court<br>
+                  Outer Court
+                </span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Occupation:</span>
+                <span class="d-value block">
+                  Apothecary<br>
+                  Medical Assistant<br>
+                  Lady-in-waiting to the Moon Prince<br>
+                  Courtesan (Former)<br>
+                  Poison tester to Consort Gyokuyou (Former)<br>
+                  Wardrobe Service maidservant (Former)<br>
+                  Assistant Apothecary (Former)
+                </span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Clan:</span> <span class="d-value">La Clan</span>
+              </div>
+            </div>
+
+            <!-- Column 3: Relationships -->
+            <div class="dossier-col">
+              <h3 class="dossier-heading">RELATIONSHIPS</h3>
+              <div class="dossier-item">
+                <span class="d-label">Familial:</span>
+                <span class="d-value block">
+                  Luomen (adoptive father / biological grand-uncle)<br>
+                  Lakan (biological father)<br>
+                  Fengxian (biological mother)†<br>
+                  Unnamed paternal grandfather<br>
+                  Unnamed paternal grandmother<br>
+                  Lakou (paternal half-uncle)<br>
+                  Lahan (paternal half-cousin / legal brother)<br>
+                  Lahan's Older Brother (paternal half-cousin)<br>
+                  Unknown maternal grandfather<br>
+                  Madam (maternal grandmother)
+                </span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Friends:</span>
+                <span class="d-value block">
+                  Pairin (mother-like / sister-like)<br>
+                  Meimei (sister-like)<br>
+                  Joka (sister-like)<br>
+                  Xiaolan<br>
+                  Shisui<br>
+                  Yao<br>
+                  En'en<br>
+                  Chue<br>
+                  Guen
+                </span>
+              </div>
+            </div>
+
+            <!-- Column 4: Debut -->
+            <div class="dossier-col">
+              <h3 class="dossier-heading">DEBUT</h3>
+              <div class="dossier-item">
+                <span class="d-label">Web Novel:</span> <span class="d-value">Chapter 1</span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Light Novel:</span> <span class="d-value">Volume 1 - Chapter 1</span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Manga:</span>
+                <span class="d-value block">
+                  Main: Chapter 1<br>
+                  Maomao's Notes: Chapter 1<br>
+                  Xiaolan's Memories: Chapter 1
+                </span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">Anime:</span> <span class="d-value">Episode 1</span>
+              </div>
+            </div>
+
+            <!-- Column 5: Voice Actors -->
+            <div class="dossier-col">
+              <h3 class="dossier-heading">VOICE ACTORS</h3>
+              <div class="dossier-item">
+                <span class="d-label">Japanese:</span> <span class="d-value">Aoi Yūki (audio drama &amp; anime)</span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">English:</span> <span class="d-value">Emi Lo</span>
+              </div>
+              <div class="dossier-item">
+                <span class="d-label">French:</span> <span class="d-value">Emilie Rault</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
 
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Placeholder sections so the nav links work -->
-    <section class="page" id="relationships"><h2>Relationships</h2></section>
-    <section class="page" id="history"><h2>History</h2></section>
-    <section class="page" id="gallery"><h2>Gallery</h2></section>
+  <!-- Placeholder sections so the nav links work -->
+ 
+  <!-- ANIME: season carousel -> episode browser -->
+  <section class="page" id="anime">
+    <div class="anime-container">
+
+      <header class="anime-header">
+        <h2>Anime</h2>
+        <p class="anime-lede">Three seasons of <em>The Apothecary Diaries</em>. Tap a season to open its episodes.</p>
+      </header>
+
+      <div class="season-carousel" id="seasonCarousel" aria-roledescription="carousel" aria-label="Anime seasons">
+        <button type="button" class="sc-arrow sc-prev" aria-label="Previous season">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="sc-stage" id="scStage"></div>
+        <button type="button" class="sc-arrow sc-next" aria-label="Next season">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="sc-dots" id="scDots"></div>
+
+      <div class="episode-panel" id="episodePanel" aria-live="polite" aria-hidden="true">
+        <div class="episode-panel-inner" id="episodePanelInner"></div>
+      </div>
+
+    </div>
+
+    <!-- Episode detail pop-up -->
+    <dialog class="ep-dialog" id="epDialog" aria-label="Episode details"></dialog>
+  </section>
+  <!-- NOVELS: bookshelf -> volume spotlight -->
+  <section class="page" id="novels">
+    <div class="novels-container">
+
+      <header class="novels-header">
+        <h2>Novels</h2>
+        <p class="novels-lede">The <em>Apothecary Diaries</em> light novels, Volumes 1&ndash;16 in order. Tap a volume to take it off the shelf.</p>
+      </header>
+
+        <div class="shelf-wrap">
+        <ol class="shelf" id="shelf" aria-label="Light novel volumes, first to last"></ol>
+      </div>
+
+    </div>
+
+    <!-- Volume spotlight pop-up -->
+    <dialog class="nv-dialog" id="nvDialog" aria-label="Volume details"></dialog>
+  </section>
+ 
+  <section class="page" id="gallery"><h2>Gallery</h2></section>
 
   </main>
 
   <script src="portfolio.js"></script>
+  <script src="anime-carousel.js"></script>
+  <script src="novels.js"></script>
 </body>
 </html>

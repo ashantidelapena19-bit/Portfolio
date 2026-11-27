@@ -1,0 +1,4 @@
+# Ephemeral test builds and logs
+.taste-skill/
+*.log
+.agents/

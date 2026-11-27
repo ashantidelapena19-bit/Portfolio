@@ -292,12 +292,31 @@
     <dialog class="nv-dialog" id="nvDialog" aria-label="Volume details"></dialog>
   </section>
  
-  <section class="page" id="gallery"><h2>Gallery</h2></section>
+  <!-- GALLERY: seasonal spotlight + filterable wall + lightbox -->
+  <section class="page" id="gallery">
+    <div class="gallery-container">
+
+      <header class="gallery-header">
+        <h2>Gallery</h2>
+        <p class="gallery-lede">Key visuals, seasonal illustrations, and portraits from <em>The Apothecary Diaries</em>.</p>
+      </header>
+
+      <div class="g-hero" id="gHero" aria-label="Seasonal key visuals"></div>
+
+      <div class="g-filters" id="gFilters" role="group" aria-label="Filter gallery by category"></div>
+
+      <div class="g-wall" id="gWall" aria-live="polite"></div>
+
+    </div>
+
+    <dialog class="gl-dialog" id="glDialog" aria-label="Gallery image viewer"></dialog>
+  </section>
 
   </main>
 
   <script src="portfolio.js"></script>
   <script src="anime-carousel.js"></script>
   <script src="novels.js"></script>
+  <script src="gallery.js"></script>
 </body>
 </html>
